@@ -1,0 +1,57 @@
+﻿@model List<TeatruApp.Models.SpectacolProgramViewModel>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Rezervare.css" />
+}
+
+<div class="overlay"></div>
+<div class="container text-center">
+    <h2>Rezervare Bilete</h2>
+
+    <form method="get" class="mb-4">
+        <input type="text" name="search" placeholder="Caută titlul spectacolului" value="@Context.Request.Query["search"]" />
+        <input type="date" name="dataSpectacol" value="@Context.Request.Query["dataSpectacol"]" />
+        <button type="submit">Filtrează</button>
+    </form>
+
+    <div class="spectacole-container-wrapper">
+        <div class="spectacole-container">
+            @if (!Model.Any())
+            {
+                <p>Nu există spectacole disponibile.</p>
+            }
+            else
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Titlu</th>
+                            <th>Data</th>
+                            <th>Ora</th>
+                            <th>Locație</th>
+                            <th>Preț</th>
+                            <th>Acțiune</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in Model)
+                        {
+                            <tr>
+                                <td>@s.Titlu</td>
+                                <td>@s.Data.ToString("dd-MM-yyyy")</td>
+                                <td>@s.Ora.ToString(@"hh\:mm")</td>
+                                <td>@s.Locatie</td>
+                                <td>@s.Pret.ToString("C")</td>
+                                <td>
+                                    <a href="@Url.Action("RezervaLocuri", "Home", new { id_program = s.IdProgram })" class="btn btn-primary">
+                                        Rezervă
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

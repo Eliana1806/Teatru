@@ -1,0 +1,121 @@
+﻿@{
+    ViewBag.Title = "Rezervare finalizată";
+}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <title>Mulțumim pentru rezervare</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+                   THEATRE ROYAL - STYLE
+                   ========================= */
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: url('/images/pian.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            min-height: 100vh;
+            color: #f8e9c8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 60px 40px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            border-radius: 18px;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            color: #e6c77b;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        /* BUTON OVAL (Înapoi) */
+        .btn-back {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #000;
+            background-color: #e6c77b;
+            border-radius: 30px; /* Oval */
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .btn-back:hover {
+                background-color: #f8e9c8;
+                transform: scale(1.05);
+            }
+
+        /* BUTON PĂTRAT / RECTANGULAR (Modifică) */
+        .btn-modify {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e6c77b;
+            background-color: transparent;
+            border: 2px solid #e6c77b;
+            border-radius: 4px; /* Pătrat/Rectangular */
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            transition: all 0.3s ease;
+            margin-left: 10px; /* Spatieri între butoane */
+        }
+
+            .btn-modify:hover {
+                background-color: rgba(230, 199, 123, 0.1);
+                color: #f8e9c8;
+                border-color: #f8e9c8;
+            }
+
+        form {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎭 Mulțumim pentru rezervare!</h1>
+
+        <p>
+            Rezervarea dumneavoastră a fost realizată cu succes.<br />
+            Vă așteptăm cu drag să vă bucurați de spectacol!
+        </p>
+
+        <a asp-action="Rezervare" class="btn-back">
+            Înapoi la spectacole
+        </a>
+
+        <form asp-action="RezervaLocuri" method="get">
+            <input type="hidden" name="id_program" value="@ViewBag.IdProgram" />
+            <input type="hidden" name="id_rezervare" value="@ViewBag.IdRezervare" />
+            <button type="submit" class="btn-modify">Modifică Rezervarea</button>
+        </form>
+
+    </div>
+</body>
+</html>

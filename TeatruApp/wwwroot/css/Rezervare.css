@@ -1,0 +1,275 @@
+﻿/* =========================
+   THEATRE ROYAL RESERVARE
+   ========================= */
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #8b0000 !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active {
+    background-color: #f8e9c8 !important;
+    color: #2a0000 !important;
+    box-shadow: 0 0 15px #d4af37;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: url('/images/teatru.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    min-height: 100vh;
+    color: #f8e9c8;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Overlay subtil pentru contrast */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* ajustează opacitatea */
+    z-index: 0; /* sub container */
+}
+
+.container.text-center {
+    position: relative;
+    z-index: 1; /* deasupra overlay-ului */
+    padding: 100px 20px 50px 20px;
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    background: transparent; /* să nu fie blurat */
+}
+
+
+/* Container conținut */
+.container.text-center {
+    position: relative;
+    z-index: 1;
+    padding: 100px 20px 50px 20px;
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+}
+
+    /* Titlu principal */
+    .container.text-center h2 {
+        font-size: 3rem;
+        color: #d4af37; /* aur */
+        text-shadow: 0 0 10px #000, 0 0 20px #d4af37;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+    }
+
+    /* Paragraf introductiv */
+    .container.text-center p {
+        font-size: 1.2rem;
+        color: #f8e9c8;
+        margin-bottom: 2rem;
+        text-shadow: 0 0 5px rgba(0,0,0,0.8);
+    }
+
+/* Form filtru și search */
+form.mb-4 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+form input[type="text"],
+form input[type="date"] {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #d4af37;
+    outline: none;
+    font-size: 1rem;
+}
+
+form button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: #d4af37;
+    border: 2px solid #d4af37;
+    color: #3a0a0a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    form button:hover {
+        background: #f8e9c8;
+        color: #2a0000;
+        box-shadow: 0 0 15px #d4af37;
+    }
+.spectacole-container {
+    display: flex;
+    flex-wrap: nowrap; /* nu mai sparge rândul */
+    justify-content: flex-start; /* sau center, după preferință */
+    gap: 25px;
+    overflow-x: auto; /* scroll dacă e nevoie */
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(20, 0, 0, 0.8);
+}
+
+
+/* Card spectacol */
+.card {
+    position: relative;
+    background: rgba(58, 10, 10, 0.85);
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    flex: 0 0 calc(25% - 25px); /* 👈 CHEIA */
+    max-width: calc(25% - 25px);
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.9), 0 0 45px rgba(255, 220, 150, 0.5);
+    }
+
+    /* Titlu card */
+    .card h4 {
+        color: #ffd700;
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+        border-bottom: 1px solid #d4af37;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Text card */
+    .card p {
+        color: #f8e9c8;
+        font-size: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    /* Buton rezervare */
+    .card a.btn {
+        display: inline-block;
+        padding: 10px 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        border: 2px solid #d4af37;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .card a.btn-primary {
+        background: linear-gradient(135deg, #b71c1c, #ff6f61);
+        color: #fff;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+        .card a.btn-primary:hover {
+            background: linear-gradient(135deg, #ff6f61, #b71c1c);
+            box-shadow: 0 0 20px #d4af37;
+        }
+
+    .card a.btn-warning {
+        background: #d4af37;
+        color: #3a0a0a;
+    }
+
+        .card a.btn-warning:hover {
+            background: #f8e9c8;
+            color: #2a0000;
+            box-shadow: 0 0 20px #d4af37;
+        }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .spectacole-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    .container.text-center h2 {
+        font-size: 2.2rem;
+    }
+}
+/* Container cu scroll */
+.spectacole-container {
+    max-height: 500px; /* poți ajusta după nevoie */
+    overflow-y: auto;
+    background: rgba(20, 0, 0, 0.8); /* fundal întunecat container */
+    padding: 20px;
+    border-radius: 15px;
+}
+
+    /* Tabel */
+    .spectacole-container table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .spectacole-container table thead tr {
+            position: relative; /* default */
+            top: auto; /* nu mai e sticky */
+    }
+
+    /* Titluri tabel */
+    .spectacole-container th {
+        color: #ffd700; /* aur */
+        background: rgba(61, 0, 10, 0.9); /* fundal închis pentru contrast */
+        padding: 10px;
+        text-align: left;
+        top: 0; /* titluri fixe la scroll */
+    }
+
+    /* Celulele cu datele spectacolelor */
+    .spectacole-container td {
+        color: #f8e9c8; /* crem/ivory */
+        background: rgba(58, 10, 10, 0.85); /* fundal întunecat */
+        padding: 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    /* Hover pentru rânduri */
+    .spectacole-container tr:hover td {
+        background: rgba(90, 20, 20, 0.9);
+        color: #fff;
+    }
+    /* Scrollbar container */
+    .spectacole-container::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    /* Track (fundalul scroll-ului) */
+    .spectacole-container::-webkit-scrollbar-track {
+        background: rgba(61, 0, 10, 0.5); /* maro/roșu închis */
+        border-radius: 10px;
+    }
+
+    /* Thumb (partea care se mișcă) */
+    .spectacole-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ffd700, #f0c040); /* gradient aur */
+        border-radius: 10px;
+        border: 2px solid rgba(58, 10, 10, 0.85); /* margine întunecată */
+    }
+
+        /* Hover pe thumb */
+        .spectacole-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #fff176, #ffd700);
+        }

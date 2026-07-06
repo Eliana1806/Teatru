@@ -1,0 +1,279 @@
+﻿@{
+    ViewData["Title"] = "Despre Noi - Teatrul Oscar Wilde";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #0f0000;
+        color: #f8e9c8;
+        font-family: 'Playfair Display', serif;
+    }
+
+        /* Fundalul rămâne cețos, textul rămâne clar */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('/images/teatru.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(10px) brightness(0.25);
+            z-index: -1;
+        }
+
+    .about-wrapper {
+        max-width: 1200px;
+        margin: auto;
+        padding: 100px 20px;
+    }
+
+    /* TITLU PRINCIPAL CU DECORAȚIUNI */
+    .hero-title {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+        .hero-title h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+    .ornament {
+        width: 300px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        margin: 10px auto;
+        position: relative;
+    }
+
+        .ornament::after {
+            content: "⚜";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a0000;
+            padding: 0 10px;
+            color: #d4af37;
+            font-size: 1.5rem;
+        }
+
+    /* SECȚIUNEA POVESTE (Layout ca un bilet/jurnal) */
+    .story-box {
+        background: rgba(40, 0, 5, 0.9);
+        border: 2px solid #d4af37;
+        padding: 60px;
+        border-radius: 4px;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        margin-bottom: 100px;
+    }
+
+        /* Colțuri decorative */
+        .story-box::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+    .story-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+        .story-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            text-align: justify;
+            color: #f8e9c8;
+        }
+
+    /* CITATUL LUI WILDE */
+    .quote-box {
+        text-align: center;
+        padding: 80px 20px;
+        margin: 60px 0;
+    }
+
+        .quote-box blockquote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffd700;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .quote-box cite {
+            font-family: 'Cinzel', serif;
+            display: block;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: #d4af37;
+        }
+
+    /* ECHIPA (Portrait Style) */
+    .team-section {
+        margin-top: 50px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+    }
+
+    .team-card {
+        text-align: center;
+        position: relative;
+        padding: 20px;
+    }
+
+    .frame {
+        width: 220px;
+        height: 280px;
+        margin: 0 auto 20px;
+        padding: 15px;
+        background: #d4af37; /* Efect de ramă aurie */
+        background: linear-gradient(135deg, #d4af37 0%, #f8e9c8 50%, #b8860b 100%);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
+    }
+
+    .team-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: sepia(0.3) contrast(1.1); /* Efect vintage pe poze */
+    }
+
+    .team-card h4 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.5rem;
+        color: #ffd700;
+        margin-bottom: 5px;
+    }
+
+    .team-card span {
+        font-style: italic;
+        color: #d4af37;
+        font-size: 1rem;
+    }
+
+    /* BUTON ÎNAPOI STILIZAT */
+    .btn-theatre {
+        display: inline-block;
+        margin-top: 80px;
+        padding: 15px 40px;
+        border: 2px solid #d4af37;
+        color: #d4af37;
+        text-decoration: none;
+        font-family: 'Cinzel', serif;
+        letter-spacing: 2px;
+        transition: 0.4s;
+        background: transparent;
+    }
+
+        .btn-theatre:hover {
+            background: #d4af37;
+            color: #1a0000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+    @@media (max-width: 900px) {
+        .story-content {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-title h1 {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+
+<div class="about-wrapper">
+    <div class="hero-title">
+        <h1>Teatrul Oscar Wilde</h1>
+        <div class="ornament"></div>
+        <p style="font-size: 1.4rem; font-style: italic; color: #d4af37;">„Arta este singurul lucru serios din lume.”</p>
+    </div>
+
+    <section class="story-box">
+        <div class="story-content">
+            <div>
+                <h2>O Moștenire Vie</h2>
+                <p>
+                    Nu suntem doar o clădire cu scaune de catifea; suntem un sanctuar al cuvântului rostit cu pasiune.
+                    Fondat pe principiul estetic al lui Wilde, teatrul nostru celebrează frumosul în toate formele sale.
+                    Fiecare spectacol este o oglindă în care societatea se vede așa cum este, dar mai ales așa cum ar putea fi.
+                </p>
+            </div>
+            <div style="text-align: right;">
+                <img src="/images/teatru_img.jpg" style="width: 100%; border: 1px solid #d4af37; border-radius: 4px;"
+                     onerror="this.src='https://images.unsplash.com/photo-1513106580601-1d82012c7c85?auto=format&fit=crop&q=80&w=800'">
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-box">
+        <blockquote>
+            "The stage is not merely the meeting place of all the arts, but is also the return of art to life."
+        </blockquote>
+        <cite>— Master Oscar Wilde —</cite>
+    </div>
+
+    <div class="team-section">
+        <h2 style="text-align: center; font-family: 'Cinzel', serif; color: #ffd700; margin-bottom: 50px; font-size: 2.5rem;">Distribuția</h2>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="frame">
+                    <img src="/images/actor_barbat.jpg" class="team-img" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'">
+                </div>
+                <h4>Alexandru Wilde</h4>
+                <span>Viziune & Regie</span>
+            </div>
+
+            <div class="team-card">
+                <div class="frame">
+                    <img src="/images/actrita.jpg" class="team-img" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka'">
+                </div>
+                <h4>Isabella Vance</h4>
+                <span>Primă Actriță</span>
+            </div>
+
+            <div class="team-card">
+                <div class="frame">
+                    <img src="/images/actor_barbat2.jpg" class="team-img" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=George'">
+                </div>
+                <h4>Julian Thorne</h4>
+                <span>Maestru al Dramei</span>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a asp-controller="Home" asp-action="Index" class="btn-theatre">
+            Înapoi la Scena Principală
+        </a>
+    </div>
+</div>

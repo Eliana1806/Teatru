@@ -1,0 +1,120 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TeatruApp</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Homepage.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TeatruApp.styles.css" asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <!-- MENU TRIGGER -->
+    <div class="menu-trigger" id="menuBtn" onclick="toggleDrawer()">
+        <span id="menuIcon">☰</span> Meniu
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
+
+    <!-- SIDE DRAWER -->
+    <nav class="side-drawer" id="sideDrawer">
+        <button class="drawer-handle" onclick="toggleDrawer()" aria-label="Închide meniu">
+            &lt;&gt;
+        </button>
+
+        <h4 class="mb-4 text-warning">TeatruApp</h4>
+        <ul class="navbar-nav flex-column">
+
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house-door"></i> Home
+                </a>
+            </li>
+
+            @if (Context.Session.GetString("Username") != null)
+            {
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="RezervarileMele">
+                        <i class="bi bi-ticket-perforated"></i> Rezervările Mele
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Profil">
+                        <i class="bi bi-person-circle"></i> Profilul Meu
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Card" asp-action="ListaCarduri">
+                        <i class="bi bi-credit-card"></i> Cardurile Mele
+                    </a>
+                </li>
+                <li class="nav-item mt-3">
+                    <a class="btn btn-sm btn-outline-danger w-100" asp-controller="Account" asp-action="Logout">
+                        <i class="bi bi-box-arrow-right"></i> Deconectare
+                    </a>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="nav-link text-warning" asp-controller="Account" asp-action="Login">
+                        <i class="bi bi-box-arrow-in-right"></i> Autentificare
+                    </a>
+                </li>
+            }
+
+            <li class="nav-item mt-3 text-warning">
+                &copy; 2025 - TeatruApp
+            </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function toggleDrawer() {
+            var drawer = document.getElementById('sideDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+            var icon = document.getElementById('menuIcon');
+            var menuBtn = document.getElementById('menuBtn');
+
+            if (!drawer || !overlay || !icon || !menuBtn) return;
+
+            var isOpen = drawer.classList.toggle('open');
+            overlay.classList.toggle('show');
+
+            if (isOpen) {
+                icon.textContent = '✖';
+                menuBtn.classList.add('hidden');   // 👈 DISPARI
+            } else {
+                icon.textContent = '☰';
+                menuBtn.classList.remove('hidden'); // 👈 REAPARI
+            }
+        }
+    </script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

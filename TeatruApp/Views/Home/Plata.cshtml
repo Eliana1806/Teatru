@@ -1,0 +1,166 @@
+﻿@{
+    ViewData["Title"] = "Finalizare Tranzactie";
+}
+
+<style>
+    /* ... (păstrează stilurile tale de mai sus, sunt foarte bune) ... */
+    .payment-card {
+        width: 100%;
+        max-width: 700px;
+        background: rgba(50, 0, 10, 0.95);
+        border: 2px solid #ffd700;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin: auto;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .custom-input {
+        width: 100%;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,215,0,0.6);
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+    }
+
+    .btn-pay-save {
+        background: #b22222;
+        color: white;
+        padding: 12px 20px;
+        width: 100%;
+        border-radius: 6px;
+        font-weight: bold;
+        border: 2px solid #ffd700;
+        cursor: pointer;
+    }
+
+    .btn-pay-simple {
+        background: none;
+        border: none;
+        color: #ffd700;
+        text-decoration: underline;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
+    /* Stil pentru alertă */
+    .alert-custom {
+        background: rgba(255, 0, 0, 0.2);
+        border: 1px solid #ff0000;
+        color: #ffcccc;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+</style>
+
+<div class="container text-center" style="min-height: 85vh; display:flex; align-items:center; justify-content:center;">
+    <div class="payment-card">
+        <h2 style="color:#ffd700; margin-bottom:2rem;">Finalizare Tranzactie</h2>
+
+        @if (TempData["Eroare"] != null)
+        {
+            <div class="alert-custom">
+                <strong>Eroare:</strong> @TempData["Eroare"]
+            </div>
+        }
+
+        <form id="paymentForm" asp-action="RezervaLoc" asp-controller="Home" method="post">
+            <input type="hidden" name="id_program" value="@ViewBag.IdProgram" />
+            <input type="hidden" name="id_loc" value="@ViewBag.IdLoc" />
+
+            <input type="hidden" id="full_card_number" name="numar_card" />
+            <input type="hidden" id="luna_exp" name="luna_exp" />
+            <input type="hidden" id="an_exp" name="an_exp" />
+            <input type="hidden" id="save_flag" name="salveaza" value="false" />
+
+            <div class="form-group" style="margin-bottom:20px;">
+                <label style="color:#ffd700; display:block; text-align:left;">NUME TITULAR CARD</label>
+                <input type="text" name="nume_titular" value="@ViewBag.Card?.Titular"
+                       class="custom-input" placeholder="EX: ION POPESCU" required />
+            </div>
+
+            <label style="color:#ffd700; display:block; text-align:left;">NUMĂR CARD</label>
+            <div class="card-number-container" style="display:flex; gap:10px; margin-bottom:20px; justify-content:center;">
+                @for (int g = 0; g < 4; g++)
+                {
+                    <div class="digit-group" style="display:flex; gap:5px;">
+                        @for (int i = 0; i < 4; i++)
+                        {
+                            <input type="text" maxlength="1" class="card-digit"
+                                   style="width:35px; height:45px; text-align:center; background:rgba(255,255,255,0.1); border:1px solid #ffd700; color:white;"
+                                   required oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="form-row" style="display:flex; gap:20px; margin-bottom:20px;">
+                <div class="form-group" style="flex:1;">
+                    <label style="color:#ffd700; display:block; text-align:left;">DATA EXPIRĂRII</label>
+                    <input type="text" id="data_exp" placeholder="MM/YY" class="custom-input" value="@ViewBag.Card?.Exp" maxlength="5" required />
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label style="color:#ffd700; display:block; text-align:left;">COD CVV</label>
+                    <input type="password" name="cvv" maxlength="3" value="@ViewBag.Card?.Cvv" placeholder="***" class="custom-input" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pay-save" onclick="setSave(true)">PLĂTEȘTE ȘI SALVEAZĂ CARDUL</button>
+            <button type="submit" class="btn-pay-simple" onclick="setSave(false)">Plătește fără a salva datele cardului</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.card-digit');
+    const form = document.getElementById('paymentForm');
+
+    // Pre-populare dacă există card salvat
+    const cardData = "@ViewBag.Card?.Numar";
+    if(cardData && cardData.length === 16) {
+        inputs.forEach((input, index) => input.value = cardData[index]);
+    }
+
+    // Auto-focus pe următoarea căsuță la scriere
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+            if(e.target.value.length === 1 && index < 15) inputs[index+1].focus();
+        });
+        input.addEventListener('keydown', (e) => {
+            if(e.key === "Backspace" && e.target.value === "" && index > 0) inputs[index-1].focus();
+        });
+    });
+
+    function setSave(status) {
+        document.getElementById('save_flag').value = status;
+    }
+
+    form.addEventListener('submit', function(e) {
+        // 1. Reconstituim numărul cardului
+        let fullNum = "";
+        inputs.forEach(i => fullNum += i.value);
+        document.getElementById('full_card_number').value = fullNum;
+
+        if(fullNum.length < 16) {
+            e.preventDefault();
+            alert("Introduceți toate cele 16 cifre ale cardului.");
+            return;
+        }
+
+        // 2. Procesăm data expirării (MM/YY)
+        const dataExpText = document.getElementById('data_exp').value;
+        const parts = dataExpText.split('/');
+
+        if(parts.length !== 2 || parts[0].length !== 2 || parts[1].length !== 2) {
+            e.preventDefault();
+            alert("Format dată invalid! Folosiți MM/YY (ex: 05/28)");
+            return;
+        }
+
+        document.getElementById('luna_exp').value = parts[0];
+        document.getElementById('an_exp').value = "20" + parts[1]; // Transformă 26 în 2026
+    });
+</script>

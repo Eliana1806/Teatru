@@ -1,0 +1,187 @@
+﻿@model TeatruApp.Models.Utilizator
+
+@{
+    ViewData["Title"] = "Profilul Meu";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #1a0000;
+        font-family: 'Playfair Display', serif;
+        position: relative;
+    }
+
+        /* Fundal cu blur care nu afectează textul */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('/images/pian.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(5px) brightness(0.5);
+            z-index: -1;
+        }
+
+    .profile-container {
+        display: flex;
+        justify-content: center;
+        padding: 60px 20px;
+    }
+
+    .profile-card {
+        background: rgba(30, 0, 0, 0.9);
+        border: 2px solid #d4af37;
+        border-radius: 15px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+        max-width: 850px;
+        width: 100%;
+        padding: 45px;
+        color: #f8e9c8;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 35px;
+        border-bottom: 1px dashed #d4af37;
+        padding-bottom: 20px;
+    }
+
+        .profile-header h2 {
+            color: #ffd700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #ffd700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid #d4af37;
+        border-radius: 6px;
+        color: #fff;
+        transition: 0.3s;
+    }
+
+        .form-control-custom:focus {
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+        }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .btn-save {
+        background: #d4af37;
+        color: #1a0000;
+        border: none;
+        padding: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+        font-size: 1rem;
+    }
+
+        .btn-save:hover {
+            background: #fff;
+            box-shadow: 0 0 20px #d4af37;
+            transform: translateY(-2px);
+        }
+
+    .alert-success {
+        background: rgba(40, 167, 69, 0.2);
+        border: 1px solid #28a745;
+        color: #d4f8d4;
+        padding: 15px;
+        margin-bottom: 25px;
+        text-align: center;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h2><i class="bi bi-person-circle"></i> SETĂRI PROFIL</h2>
+            <p style="color: #d4af37;">Modificați datele dvs. personale mai jos</p>
+        </div>
+
+        @if (ViewBag.Mesaj != null)
+        {
+            <div class="alert-success">
+                <i class="bi bi-check2-all"></i> @ViewBag.Mesaj
+            </div>
+        }
+
+        <form asp-action="Profil" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="bi bi-person-fill"></i> Nume</label>
+                    <input type="text" asp-for="Nume" class="form-control-custom" required />
+                </div>
+                <div class="form-group">
+                    <label><i class="bi bi-person-fill"></i> Prenume</label>
+                    <input type="text" asp-for="Prenume" class="form-control-custom" required />
+                </div>
+
+                <div class="form-group">
+                    <label><i class="bi bi-envelope-at-fill"></i> Email</label>
+                    <input type="email" asp-for="Email" class="form-control-custom" required />
+                </div>
+                <div class="form-group">
+                    <label><i class="bi bi-telephone-fill"></i> Telefon</label>
+                    <input type="text" asp-for="Telefon" class="form-control-custom" required />
+                </div>
+
+                <div class="form-group">
+                    <label><i class="bi bi-calendar-heart-fill"></i> Data Nașterii</label>
+                    <input type="date" asp-for="DataNasterii" class="form-control-custom"
+                           value="@Model.DataNasterii.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="form-group">
+                    <label><i class="bi bi-person-badge-fill"></i> Nume Utilizator</label>
+                    <input type="text" asp-for="Username" class="form-control-custom" required />
+                </div>
+
+                <div class="form-group full-width">
+                    <label><i class="bi bi-shield-lock-fill"></i> Parolă (Introduceți parola actuală sau una nouă)</label>
+                    <input type="password" asp-for="Parola" class="form-control-custom" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-save w-100">
+                <i class="bi bi-save2-fill"></i> SALVEAZĂ MODIFICĂRILE
+            </button>
+        </form>
+
+        <div style="text-align:center; margin-top: 25px;">
+            <a asp-controller="Home" asp-action="Index" style="color: #d4af37; text-decoration: none;">
+                <i class="bi bi-arrow-left"></i> Înapoi la început
+            </a>
+        </div>
+    </div>
+</div>

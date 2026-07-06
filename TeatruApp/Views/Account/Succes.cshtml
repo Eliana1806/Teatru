@@ -1,0 +1,45 @@
+﻿@model TeatruApp.Models.Utilizator
+@section Styles {
+    <link rel="stylesheet" href="~/css/Succes.css" />
+}
+@{
+    ViewData["Title"] = "Pagina de succes";
+}
+
+<div class="container text-center mt-5">
+    <h2>Bun venit, @Model.Username!</h2>
+    <p>Te-ai autentificat cu rolul: <strong>@Model.TipUtilizator</strong></p>
+
+    @if (Model.TipUtilizator == "admin")
+    {
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h4>Rezervă un spectacol</h4>
+                    <p>Poți efectua o rezervare la un spectacol.</p>
+                    <a href="@Url.Action("Rezervare", "Home")" class="btn btn-primary">Rezervă acum</a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h4>Administrează spectacole</h4>
+                    <p>Adaugă sau modifică spectacole și programe.</p>
+                    <a href="@Url.Action("AdminSpectacole", "Home")" class="btn btn-warning">Administrează</a>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.TipUtilizator == "client")
+    {
+        <div class="row mt-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h4>Rezervă un spectacol</h4>
+                    <p>Rezervă bilete la spectacolele disponibile.</p>
+                    <a href="@Url.Action("Rezervare", "Home")" class="btn btn-primary">Rezervă acum</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

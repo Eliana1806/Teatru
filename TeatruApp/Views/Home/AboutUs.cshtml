@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Despre Noi - Teatrul Oscar Wilde";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #1a0000;
+        font-family: 'Playfair Display', serif;
+        position: relative;
+    }
+
+        /* Fundal fix cu blur care nu afectează textul */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('/images/teatru.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(6px) brightness(0.3);
+            z-index: -1;
+        }
+
+    .about-container {
+        padding: 120px 20px 60px;
+        max-width: 1100px;
+        margin: auto;
+        color: #f8e9c8;
+    }
+
+    /* Secțiunea Poveste */
+    .story-section {
+        background: rgba(40, 0, 5, 0.85);
+        border: 1px solid #d4af37;
+        padding: 50px;
+        border-radius: 15px;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+        .story-section h2 {
+            color: #ffd700;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+    .story-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        text-align: justify;
+        column-count: 2; /* Text pe două coloane pentru aspect de jurnal vechi */
+        column-gap: 40px;
+    }
+
+    /* Citat Oscar Wilde */
+    .wilde-quote {
+        text-align: center;
+        margin: 60px 0;
+        padding: 40px;
+        border-top: 1px solid rgba(212, 175, 55, 0.4);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+        .wilde-quote blockquote {
+            font-size: 2rem;
+            font-style: italic;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .wilde-quote cite {
+            font-size: 1.1rem;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+    /* Echipa */
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .team-card {
+        background: rgba(60, 0, 5, 0.9);
+        border: 1px solid #d4af37;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px #d4af37;
+        }
+
+    .team-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 3px solid #d4af37;
+        margin-bottom: 15px;
+        object-fit: cover;
+    }
+
+    .team-card h4 {
+        color: #ffd700;
+        margin-bottom: 5px;
+    }
+
+    .team-card p {
+        font-style: italic;
+        color: #d4af37;
+        font-size: 0.9rem;
+    }
+
+    @@media (max-width: 768px) {
+        .story-text {
+            column-count: 1;
+        }
+
+        .story-section h2 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="about-container">
+    <section class="story-section">
+        <h2>Povestea Noastră</h2>
+        <div class="story-text">
+            Fondat în inima orașului, Teatrul Oscar Wilde s-a născut din dorința de a aduce pe scenă extravaganța, spiritul critic și frumusețea pură a literaturii clasice. Numele nostru nu este doar o emblemă, ci o promisiune: aceea de a nu fi niciodată plictisitori.
+            În fiecare spectacol, căutăm să provocăm intelectul și să încântăm privirea, transformând fiecare seară într-o experiență memorabilă. De la primele cortine ridicate, am adunat în jurul nostru o comunitate de artiști vizionari și spectatori pasionați, devenind un reper al culturii teatrale contemporane.
+        </div>
+    </section>
+
+    <div class="wilde-quote">
+        <blockquote pill>
+            "I love acting. It is so much more real than life."
+        </blockquote>
+        <cite>— Oscar Wilde</cite>
+    </div>
+
+    <h2 style="text-align: center; color: #ffd700; text-transform: uppercase; letter-spacing: 2px;">Echipa din spatele scenei</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="~/images/director.jpg" alt="Director" class="team-img" onerror="this.src='https://via.placeholder.com/150'">
+            <h4>Alexandru Ionescu</h4>
+            <p>Director Artistic & Regizor</p>
+        </div>
+        <div class="team-card">
+            <img src="~/images/actor1.jpg" alt="Actor" class="team-img" onerror="this.src='https://via.placeholder.com/150'">
+            <h4>Maria Enache</h4>
+            <p>Actriță Principală</p>
+        </div>
+        <div class="team-card">
+            <img src="~/images/actor2.jpg" alt="Actor" class="team-img" onerror="this.src='https://via.placeholder.com/150'">
+            <h4>Victor Stan</h4>
+            <p>Actor & Maestru de Ceremonii</p>
+        </div>
+        <div class="team-card">
+            <img src="~/images/scenograf.jpg" alt="Scenograf" class="team-img" onerror="this.src='https://via.placeholder.com/150'">
+            <h4>Elena Popa</h4>
+            <p>Scenograf & Designer Costume</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 60px;">
+        <a asp-controller="Home" asp-action="Index" style="color: #ffd700; text-decoration: none; border: 1px solid #d4af37; padding: 10px 25px; border-radius: 30px;">
+            <i class="bi bi-arrow-left"></i> Înapoi la început
+        </a>
+    </div>
+</div>

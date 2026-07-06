@@ -1,0 +1,169 @@
+﻿@model List<TeatruApp.Models.LocRezervareViewModel>
+@{
+    ViewBag.Title = "Rezervare Locuri";
+    int idProgram = ViewBag.IdProgram != null ? (int)ViewBag.IdProgram : 0;
+}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <title style="color:#dc3545">Rezervare locuri</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            position: relative;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Fundal blurat - Păstrat exact conform cerinței tale */
+        .background-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/images/teatru.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(5px);
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container-mare {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(6, 100px);
+            gap: 10px;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: 40px auto 20px auto;
+        }
+
+        .loc {
+            width: 100px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .liber {
+            background-color: #28a745;
+        }
+
+        .ocupat {
+            background-color: #dc3545;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Loc selectat */
+        .selected {
+            border: 3px solid #ffff00;
+        }
+
+        .btn-rezerva-general {
+            display: block;
+            margin: 20px auto 50px auto;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            background-color: #ffff00;
+            color: #3b0000; /* Modificat ușor pentru vizibilitate pe galben */
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+
+            .btn-rezerva-general:hover {
+                background-color: #e6e600;
+            }
+
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blur"></div>
+
+    <h1>Rezervare Locuri</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="message">@TempData["Message"]</div>
+    }
+
+    <form method="get" asp-action="Plata">
+        <input type="hidden" id="id_loc" name="id_loc" value="" />
+        <input type="hidden" name="id_program" value="@idProgram" />
+
+        <div class="container-mare">
+            @foreach (var loc in Model)
+            {
+                <div class="loc @(loc.EsteRezervat ? "ocupat" : "liber")"
+                     data-id="@loc.IdLoc">
+                    @loc.NumeLoc
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn-rezerva-general" id="submitBtn">Continuă spre Plată</button>
+    </form>
+
+    <script>
+        const locuri = document.querySelectorAll('.loc.liber');
+        let selected = null;
+
+        locuri.forEach(l => {
+            l.addEventListener('click', () => {
+                // Elimină clasa 'selected' de la locul anterior
+                if (selected) selected.classList.remove('selected');
+
+                // Adaugă clasa 'selected' locului curent
+                l.classList.add('selected');
+                selected = l;
+
+                // Actualizează input-ul ascuns cu ID-ul locului selectat
+                document.getElementById('id_loc').value = l.getAttribute('data-id');
+            });
+        });
+
+        // Validare: se asigură că un loc este selectat înainte de a trimite formularul
+        document.getElementById('submitBtn').addEventListener('click', function(e) {
+            const locId = document.getElementById('id_loc').value;
+            if (!locId) {
+                e.preventDefault();
+                alert("Vă rugăm să selectați un loc pe hartă înainte de a continua.");
+            }
+        });
+    </script>
+</body>
+</html>

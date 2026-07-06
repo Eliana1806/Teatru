@@ -1,0 +1,53 @@
+﻿/* =========================
+   THEATRE ROYAL REZERVARE
+   ========================= */
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: url('/images/teatru.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    min-height: 100vh;
+    color: #f8e9c8;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Eliminăm overlay-ul blurat */
+/* .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+} */
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #8b0000 !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active {
+    background-color: #f8e9c8 !important;
+    color: #2a0000 !important;
+    box-shadow: 0 0 15px #d4af37;
+}
+
+/* Container conținut */
+.container.text-center {
+    position: relative;
+    z-index: 1;
+    padding: 50px 20px 50px 20px;
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    /* optional: fundal semi-transparent dar fără blur */
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+}

@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="container text-center">
+    <h2>Bine ai venit la Teatrul Oscar Wilde</h2>
+    <p>Descoperă magia scenei, cumpără bilete rapid și află mai multe despre spectacolele noastre.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <h4>Repertoiu</h4>
+            <p>Vezi lista completă a spectacolelor disponibile.</p>
+            <a asp-action="Repertoriu" asp-controller="Home" class="btn btn-warning">Vezi spectacole</a>
+        </div>
+
+        <div class="card">
+            <h4>Bilete</h4>
+            <p>Rezervă bilete online ușor și rapid.</p>
+            <a asp-action="Rezervare" asp-controller="Home" class="btn btn-primary">Rezervă acum</a>
+        </div>
+
+        <div class="card">
+            <h4>Despre noi</h4>
+            <p>Află povestea teatrului și echipa din spatele scenei.</p>
+            <a asp-action="DespreNoi" asp-controller="Home" class="btn btn-warning">Află mai mult</a>
+        </div>
+
+        @if (Context.Session.GetString("TipUtilizator") == "admin")
+        {
+            <div class="card">
+                <h4>Administrare</h4>
+                <p>Adaugă, șterge sau modifică piesele de teatru.</p>
+                <a asp-action="AdminSpectacole" asp-controller="Home" class="btn btn-danger">Gestionează Spectacole</a>
+            </div>
+        }
+    </div>
+</div>

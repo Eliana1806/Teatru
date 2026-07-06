@@ -1,0 +1,145 @@
+﻿/* =======================
+   THEATRE ROYAL SUCCESS PAGE 🎭
+   ======================= */
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: url('/images/pian.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    min-height: 100vh;
+    color: #f8e9c8;
+}
+
+    /* Overlay semi-transparent */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 0, 0, 0.6);
+        z-index: 0;
+    }
+
+/* Container principal */
+.container.text-center {
+    position: relative;
+    z-index: 1;
+    padding: 120px 20px 50px 20px; /* lasă spațiu pentru navbar fix */
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto; /* centru orizontal */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+    /* Titlu și paragraf */
+    .container.text-center h2 {
+        font-size: 3rem;
+        color: #d4af37;
+        text-shadow: 0 0 10px #000, 0 0 20px #d4af37;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .container.text-center p {
+        font-size: 1.2rem;
+        color: #f8e9c8;
+        margin-bottom: 2rem;
+        text-shadow: 0 0 5px rgba(0,0,0,0.8);
+    }
+
+/* =========================
+   CARDURI
+   ========================= */
+.row.mt-4 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* centru rând */
+    gap: 2rem;
+}
+
+.col-md-6 {
+    max-width: 400px;
+    flex: 1 1 300px;
+}
+
+.card {
+    background: rgba(58, 10, 10, 0.85);
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.9), 0 0 45px rgba(255, 220, 150, 0.5);
+    }
+
+    .card h4 {
+        color: #ffd700;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #d4af37;
+        padding-bottom: 0.5rem;
+    }
+
+    .card p {
+        color: #f8e9c8;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+/* =========================
+   BUTOANE
+   ========================= */
+.btn-primary,
+.btn-warning {
+    display: inline-block;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    border: 2px solid #d4af37;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #b71c1c, #ff6f61);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #ff6f61, #b71c1c);
+        box-shadow: 0 0 20px #d4af37;
+    }
+
+.btn-warning {
+    background: #d4af37;
+    color: #3a0a0a;
+}
+
+    .btn-warning:hover {
+        background: #f8e9c8;
+        color: #2a0000;
+        box-shadow: 0 0 20px #d4af37;
+    }
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+    .container.text-center h2 {
+        font-size: 2.2rem;
+    }
+
+    .col-md-6 {
+        max-width: 90%;
+        flex: 1 1 90%;
+    }
+}

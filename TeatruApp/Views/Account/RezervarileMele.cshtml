@@ -1,0 +1,224 @@
+﻿@model List<dynamic>
+
+@{
+    ViewData["Title"] = "Biletele Mele";
+}
+
+<style>
+    /* REPARARE BLUR: Fundalul este separat de text */
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #1a0000;
+        font-family: 'Playfair Display', serif;
+        position: relative;
+    }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('/images/teatru.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(8px) brightness(0.4);
+            z-index: -1;
+        }
+
+    .container-tickets {
+        padding: 120px 20px 60px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .page-title {
+        color: #ffd700;
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    /* DESIGN BILET */
+    .ticket {
+        display: flex;
+        background: #f8e9c8; /* Aspect de hârtie veche/crem */
+        margin-bottom: 30px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border: 1px solid #d4af37;
+        position: relative;
+        min-height: 180px;
+        transition: transform 0.3s ease;
+    }
+
+        .ticket:hover {
+            transform: scale(1.02);
+        }
+
+    /* Secțiunea Stângă (Informații Spectacol) */
+    .ticket-body {
+        padding: 25px;
+        flex: 3;
+        color: #2a0000;
+        border-right: 2px dashed rgba(42, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .ticket-show-title {
+        font-size: 2rem;
+        font-weight: 900;
+        margin: 0;
+        color: #8b0000;
+        line-height: 1.2;
+    }
+
+    .ticket-details {
+        margin-top: 15px;
+        display: flex;
+        gap: 20px;
+        font-size: 1.1rem;
+    }
+
+    .detail-item i {
+        color: #d4af37;
+        margin-right: 5px;
+    }
+
+    /* Secțiunea Dreaptă (Loc și Anulare) */
+    .ticket-stub {
+        flex: 1;
+        background: rgba(212, 175, 55, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+    }
+
+    .seat-info {
+        color: #2a0000;
+    }
+
+    .seat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        display: block;
+        color: #8b0000;
+    }
+
+    /* Buton Anulare */
+    .btn-cancel {
+        margin-top: 15px;
+        background: #8b0000;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-cancel:hover {
+            background: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+
+    /* Decupaje de bilet (cercurile laterale) */
+    .ticket::before, .ticket::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: #1a0000; /* Trebuie să fie culoarea fundalului paginii */
+        border-radius: 50%;
+        left: 75%; /* Aliniat cu linia dashed */
+        transform: translateX(-50%);
+        z-index: 2;
+    }
+
+    .ticket::before {
+        top: -15px;
+    }
+
+    .ticket::after {
+        bottom: -15px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px;
+        background: rgba(40, 0, 5, 0.8);
+        border: 1px solid #d4af37;
+        border-radius: 10px;
+    }
+</style>
+
+
+
+<div class="container-tickets">
+    <h2 class="page-title">🎟️ Biletele Mele</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <p style="font-size: 1.5rem;">Nu aveți nicio rezervare activă în acest moment.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-warning mt-3">Descoperă Spectacole</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            <div class="ticket">
+                <div class="ticket-body">
+                    <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: #d4af37; font-weight: bold;">Spectacol</span>
+                    <h3 class="ticket-show-title">@r.Titlu</h3>
+
+                    <div class="ticket-details">
+                        <div class="detail-item">
+                            <i class="bi bi-calendar3"></i> @r.Data
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i> @r.Ora
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-geo-alt"></i> @r.Sala
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-stub">
+                    <div class="seat-info">
+                        <span style="text-transform: uppercase; font-size: 0.7rem; font-weight: bold;">Locul</span>
+                        <span class="seat-number">@r.Loc</span>
+                    </div>
+
+                    <form asp-controller="Home" asp-action="StergeRezervare" method="post" onsubmit="return confirm('Sunteți sigur că doriți să anulați rezervarea la @r.Titlu?');">
+                        <input type="hidden" name="id_program" value="@r.IdProgram" />
+                        <input type="hidden" name="id_loc" value="@r.IdLoc" />
+                        <button type="submit" class="btn-cancel">
+                            <i class="bi bi-x-circle"></i> Anulează
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    }
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a asp-controller="Home" asp-action="Index" style="color: #ffd700; text-decoration: none;">
+            <i class="bi bi-arrow-left"></i> Înapoi la scena principală
+        </a>
+    </div>
+</div>

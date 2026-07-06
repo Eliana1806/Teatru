@@ -1,0 +1,238 @@
+﻿@model List<dynamic>
+
+@{
+    ViewData["Title"] = "Cardurile Mele";
+}
+
+<style>
+    /* Fundalul tău original */
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #1a0000;
+        font-family: 'Playfair Display', serif;
+        position: relative;
+    }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('/images/teatru.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(8px) brightness(0.4);
+            z-index: -1;
+        }
+
+    .container-cards {
+        padding: 120px 20px 60px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .page-title {
+        color: #ffd700;
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    /* DESIGN CARD: Dreptunghiular, inspirat din hărtia biletului */
+    .bank-card {
+        background: #f8e9c8; /* Crem bilet */
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid #d4af37;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        position: relative;
+        min-height: 200px;
+        transition: all 0.5s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: default;
+    }
+
+        /* EFECT STRĂLUCIRE (GLOW) */
+        .bank-card.is-primary {
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.9);
+            transform: translateY(-5px);
+        }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .card-chip {
+        width: 50px;
+        height: 38px;
+        background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+        border-radius: 5px;
+    }
+
+    .card-type {
+        color: #8b0000;
+        font-weight: bold;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+    }
+
+    .card-mid {
+        margin: 20px 0;
+    }
+
+    .card-number-text {
+        font-family: 'Courier New', monospace;
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #2a0000;
+        letter-spacing: 5px;
+        text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+    }
+
+    .card-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .holder-info label {
+        display: block;
+        color: #d4af37;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    .holder-name {
+        color: #8b0000;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    /* Acțiuni AJAX */
+    .card-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-card-action {
+        background: #8b0000;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-card-action.btn-gold {
+            background: #d4af37;
+            color: #1a0000;
+        }
+
+        .btn-card-action:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+    /* Badge pentru cardul principal */
+    .primary-indicator {
+        font-size: 0.7rem;
+        color: #8b0000;
+        font-weight: bold;
+        display: none;
+    }
+
+    .is-primary .primary-indicator {
+        display: inline-block;
+    }
+
+    .is-primary .btn-gold {
+        display: none;
+    }
+</style>
+
+<div class="container-cards">
+    <h2 class="page-title">💳 Cardurile Mele</h2>
+
+    <div class="row" id="cardsGrid">
+        @if (Model.Count == 0)
+        {
+            <div class="col-12 text-center mt-5">
+                <p style="color: #f8e9c8; font-size: 1.5rem;">Nu aveți niciun card salvat.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-warning">Rezervă un spectacol</a>
+            </div>
+        }
+        else
+        {
+            @foreach (var c in Model)
+            {
+                <div class="col-md-6" id="wrapper-@c.IdCard">
+                    <div class="bank-card @(c.Implicit ? "is-primary" : "")" id="card-@c.IdCard">
+                        <div class="card-top">
+                            <div class="card-chip"></div>
+                            <span class="card-type">PREMIUM MEMBER <span class="primary-indicator">⭐</span></span>
+                        </div>
+
+                        <div class="card-mid text-center">
+                            <span class="card-number-text">**** **** **** @c.Numar.Substring(c.Numar.Length - 4)</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <div class="holder-info">
+                                <label>Titular Card</label>
+                                <span class="holder-name">@c.Titular</span>
+                            </div>
+
+                            <div class="card-actions">
+                                <button onclick="makeDefault(@c.IdCard)" class="btn-card-action btn-gold">Setează Principal</button>
+                                <button onclick="removeCard(@c.IdCard)" class="btn-card-action">Șterge</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<script>
+    // AJAX pentru setarea cardului ca principal (EFECT GLOW)
+    async function makeDefault(id) {
+        const response = await fetch(`/Card/SeteazaImplicitJson?id_card=${id}`, { method: 'POST' });
+        if (response.ok) {
+            // Resetăm toate cardurile (eliminăm glow)
+            document.querySelectorAll('.bank-card').forEach(card => card.classList.remove('is-primary'));
+
+            // Adăugăm glow cardului selectat
+            document.getElementById(`card-${id}`).classList.add('is-primary');
+        }
+    }
+
+    // AJAX pentru ștergere (EFECT DISPARIȚIE)
+    async function removeCard(id) {
+        if (!confirm("Doriți să eliminați acest card? Rezervările dumneavoastră vor rămâne valide.")) return;
+
+        const response = await fetch(`/Card/StergeJson?id_card=${id}`, { method: 'POST' });
+        if (response.ok) {
+            const wrapper = document.getElementById(`wrapper-${id}`);
+            wrapper.style.transition = 'all 0.5s ease';
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'scale(0.5)';
+            setTimeout(() => wrapper.remove(), 500);
+        }
+    }
+</script>

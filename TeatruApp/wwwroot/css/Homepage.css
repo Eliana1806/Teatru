@@ -1,0 +1,143 @@
+﻿/* =========================================
+    FUNDAL & STRUCTURĂ GENERALĂ
+   ========================================= */
+body {
+    font-family: 'Merriweather', serif;
+    background: url('/images/straicase.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    /* MODIFICAT: min-height în loc de height fix pentru a permite scroll dacă e nevoie */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d4af37;
+    /* MODIFICAT: Permitem scroll-ul pentru a nu mai pierde textul sus */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 40px 0; /* Adăugat spațiu de siguranță sus/jos */
+}
+
+    /* Ușor strat întunecat */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(20, 0, 0, 0.65);
+        backdrop-filter: blur(4px);
+        z-index: 0;
+    }
+
+/* =========================================
+    CONȚINUT CENTRAL
+   ========================================= */
+.container.text-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    /* MODIFICAT: Creștem lățimea maximă pentru a permite 4 carduri pe rând */
+    max-width: 1400px;
+    margin: auto;
+}
+
+    /* TEXT PRINCIPAL */
+    .container.text-center h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+/* =========================================
+    CARDURI
+   ========================================= */
+/* În site.css sau homepage.css */
+.card-container {
+    display: flex;
+    justify-content: center; /* Centrează cardurile */
+    align-items: stretch;
+    flex-wrap: nowrap; /* IMPEDICĂ trecerea pe rândul nou pe desktop */
+    gap: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.card {
+    /* MODIFICAT: Lățime ușor mai mică pentru a asigura alinierea a 4 carduri */
+    width: 270px;
+    height: 300px;
+    background: rgba(50, 0, 10, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    color: #ffd700;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Admin Card Style (păstrând formatul tău de dinainte) */
+.card-admin {
+    border-color: #ff4d4d !important;
+}
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+    background-color: #b22222 !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 4px rgba(212, 175, 55, 0.35), 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+.btn-warning,
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning.active {
+    background-color: #ffd700 !important;
+    color: #3b0000 !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 4px rgba(255, 215, 0, 0.35), 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.btn-primary,
+.btn-warning {
+    transition: box-shadow 0.35s ease;
+}
+
+
+/* Restul butoanelor și stilurilor rămân la fel... */
+.btn-primary {
+    background-color: #b22222;
+    border: none;
+    color: #fff;
+    padding: 0.6rem 1.4rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-warning {
+    background-color: #ffd700;
+    color: #3b0000;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+}
